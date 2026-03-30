@@ -1,0 +1,87 @@
+/* 1. СЕЛЕКТОР ТЕГУ (стилізуємо весь документ) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    margin: 0; /* Box Model: прибираємо зовнішні відступи */
+    padding: 20px; /* Box Model: додаємо внутрішні відступи */
+}
+
+/* 2. СЕЛЕКТОР КЛАСУ (центруємо наш головний блок) */
+.container {
+    max-width: 800px;
+    margin: 0 auto; /* Автоматичні відступи по боках центрують блок */
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px; /* Заокруглюємо кути */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Тінь для краси */
+}
+
+/* 3. СЕЛЕКТОР ІДЕНТИФІКАТОРА (ID) + FLEXBOX */
+#main-header {
+    /* Використовуємо Flexbox для вирівнювання елементів шапки */
+    display: flex;
+    flex-direction: column; /* Елементи йдуть зверху вниз */
+    align-items: center; /* Центруємо по горизонталі */
+    text-align: center;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+    #main-header h1 {
+        margin: 0;
+        color: #2c3e50;
+    }
+
+/* СЕЛЕКТОР ТЕГУ */
+section {
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #3498db;
+    border-left: 4px solid #3498db;
+    padding-left: 10px;
+}
+
+/* Стилізація таблиці скілів */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+/* 4. СЕЛЕКТОР ПСЕВДОКЛАСУ (робить "зебру" для таблиці) */
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #e8f4f8; /* Підсвічування при наведенні */
+}
+
+/* 5. СЕЛЕКТОР АТРИБУТА (стилізує тільки посилання, які ведуть на пошту) */
+a[href^="mailto:"] {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    /* ПСЕВДОКЛАС для посилання при наведенні мишки */
+    a[href^="mailto:"]:hover {
+        text-decoration: underline;
+        color: #c0392b;
+    }
