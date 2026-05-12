@@ -2,87 +2,71 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Резюме — Korin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме — Юра</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="container">
+    <div class="resume-container">
 
-        <header>
-            <h1>Корін (Korin)</h1>
-            <p><strong>Посада:</strong> Junior Backend Developer / Crypto Trader</p>
-            <p>Контакти: <a href="mailto:your-email@example.com">your-email@example.com</a> | Telegram: @your_handle</p>
+        <header id="main-header">
+            <button id="theme-toggle">Перемкнути тему</button>
+
+            <img src="photo.jpg" alt="Юра" class="profile-photo">
+
+            <h1>Юра</h1>
+            <p><strong>Спеціальність:</strong> Кібербезпека / Комп'ютерні мережі (Львівська політехніка)</p>
+            <p><strong>Контакти:</strong> <a href="mailto:yurii.kostiv.kb.2024@lpnu.ua">yurii.kostiv.kb.2024@lpnu.ua</a></p>
         </header>
-
-        <hr>
 
         <section>
             <h2>Про себе</h2>
-            <p>
-                Студент політехнічного університету. Маю досвід командної розробки фінтех-проєктів.
-                Цікавлюсь блокчейн-технологіями, аналізом крипторинків та автоматизацією процесів.
-            </p>
+            <p>Студент Львівської політехніки. Маю досвід у крипто-трейдингу та розробці Telegram-ботів на Python. Цікавлюся безпекою мереж та блокчейн-технологіями.</p>
         </section>
 
         <section>
-            <h2>Досвід роботи</h2>
+            <h2>Досвід та проєкти</h2>
             <ul>
-                <li>
-                    <strong>Backend Developer (Командний проєкт)</strong> — <em>Січень 2026</em>
-                    <p>Розробка Telegram-бота для обміну валют.</p>
-                </li>
-                <li>
-                    <strong>Розробник (Командний проєкт "Mini Binance")</strong> — <em>Січень 2026</em>
-                    <p>Участь у створенні навчального торгового додатку для симуляції крипто-трейдингу.</p>
-                </li>
-                <li>
-                    <strong>Crypto Trader</strong> — <em>2024 - Теперішній час</em>
-                    <p>Аналіз ринку, робота з різними біржами (Binance, MEXC), розробка власних стратегій.</p>
-                </li>
+                <li><strong>Розробка симулятора біржі "Mini Binance"</strong> — командний навчальний проєкт.</li>
+                <li><strong>Crypto Trader (2024 - теперішній час)</strong> — аналіз ринку, робота з біржами MEXC та Binance.</li>
             </ul>
-        </section>
-
-        <section>
-            <h2>Освіта</h2>
-            <p><strong>Національний університет "Львівська політехніка"</strong> (або твій ВНЗ)</p>
-            <p>Спеціальність: Комп'ютерні науки / Інженерія програмного забезпечення</p>
         </section>
 
         <section>
             <h2>Навички</h2>
-            <table border="1">
-                <tr>
-                    <th>Категорія</th>
-                    <th>Технології</th>
-                </tr>
-                <tr>
-                    <td>Мови програмування</td>
-                    <td>Python, SQL, Scripting Languages</td>
-                </tr>
-                <tr>
-                    <td>Інструменти</td>
-                    <td>Git, Linux, Telegram API</td>
-                </tr>
-                <tr>
-                    <td>Додатково</td>
-                    <td>GeoGuessr Mastery, Market Analysis</td>
-                </tr>
+            <table>
+                <thead>
+                    <tr><th>Категорія</th><th>Технології</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Мови</td><td>HTML, CSS, JavaScript, Python</td></tr>
+                    <tr><td>Інструменти</td><td>Git, VS Code, MetaScalp</td></tr>
+                </tbody>
             </table>
         </section>
 
         <section>
-            <h2>Мови</h2>
-            <ul>
-                <li>Українська — Рідна</li>
-                <li>Англійська — Intermediate (B1/B2)</li>
-            </ul>
+            <h2>Відгуки (завантажено з сервера)</h2>
+            <div id="comments-list"></div>
         </section>
 
-        <hr>
-        <footer>
-            <p><small>Створено в рамках Лабораторної роботи №2 з HTML. 2026 рік.</small></p>
-        </footer>
+    </div>
 
+    <footer id="footer-info"></footer>
+
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Зворотній зв'язок</h2>
+            <form action="https://formspree.io/f/xrejjwng" method="POST">
+                <input type="text" name="name" placeholder="Твоє ім'я" required>
+                <input type="email" name="email" placeholder="Твій Email" required>
+                <input type="tel" name="phone" placeholder="Номер телефону" required>
+                <textarea name="message" placeholder="Ваше повідомлення" rows="4" required></textarea>
+                <button type="submit">Відправити</button>
+            </form>
+        </div>
     </div>
 </body>
 </html>

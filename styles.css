@@ -1,56 +1,64 @@
-/* 1. СЕЛЕКТОР ТЕГУ (стилізуємо весь документ) */
+/* Базові стилі та обнулення */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f4f7f6;
     color: #333;
     line-height: 1.6;
-    margin: 0; /* Box Model: прибираємо зовнішні відступи */
-    padding: 20px; /* Box Model: додаємо внутрішні відступи */
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* 2. СЕЛЕКТОР КЛАСУ (центруємо наш головний блок) */
-.container {
+.resume-container {
     max-width: 800px;
-    margin: 0 auto; /* Автоматичні відступи по боках центрують блок */
+    margin: 40px auto;
     background: #fff;
     padding: 30px;
-    border-radius: 10px; /* Заокруглюємо кути */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Тінь для краси */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-/* 3. СЕЛЕКТОР ІДЕНТИФІКАТОРА (ID) + FLEXBOX */
+/* Шапка та фото */
 #main-header {
-    /* Використовуємо Flexbox для вирівнювання елементів шапки */
     display: flex;
-    flex-direction: column; /* Елементи йдуть зверху вниз */
-    align-items: center; /* Центруємо по горизонталі */
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     border-bottom: 2px solid #3498db;
     padding-bottom: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
-    #main-header h1 {
-        margin: 0;
-        color: #2c3e50;
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px 0;
+    border: 4px solid #3498db;
+    transition: transform 0.3s;
+}
+
+    .profile-photo:hover {
+        transform: scale(1.05);
     }
 
-/* СЕЛЕКТОР ТЕГУ */
-section {
-    margin-bottom: 25px;
+h1 {
+    margin: 0;
+    color: #2c3e50;
 }
 
 h2 {
     color: #3498db;
-    border-left: 4px solid #3498db;
-    padding-left: 10px;
+    border-left: 5px solid #3498db;
+    padding-left: 15px;
+    margin-top: 30px;
 }
 
-/* Стилізація таблиці скілів */
+/* Таблиця */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 10px;
+    margin-top: 15px;
 }
 
 th, td {
@@ -64,24 +72,124 @@ th {
     color: white;
 }
 
-/* 4. СЕЛЕКТОР ПСЕВДОКЛАСУ (робить "зебру" для таблиці) */
 tr:nth-child(even) {
-    background-color: #f2f2f2;
+    background-color: #f9f9f9;
 }
 
-tr:hover {
-    background-color: #e8f4f8; /* Підсвічування при наведенні */
-}
-
-/* 5. СЕЛЕКТОР АТРИБУТА (стилізує тільки посилання, які ведуть на пошту) */
-a[href^="mailto:"] {
-    color: #e74c3c;
+/* Посилання */
+a {
+    color: #3498db;
     text-decoration: none;
     font-weight: bold;
 }
 
-    /* ПСЕВДОКЛАС для посилання при наведенні мишки */
-    a[href^="mailto:"]:hover {
+    a:hover {
         text-decoration: underline;
-        color: #c0392b;
     }
+
+/* --- СТИЛІ 4 ЛАБИ --- */
+
+/* Нічна тема */
+body.night-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+    body.night-mode .resume-container {
+        background-color: #1e1e1e;
+        border: 1px solid #333;
+    }
+
+    body.night-mode h1, body.night-mode h2 {
+        color: #61afef;
+        border-color: #61afef;
+    }
+
+    body.night-mode th {
+        background-color: #61afef;
+    }
+
+    body.night-mode tr:nth-child(even) {
+        background-color: #2a2a2a;
+    }
+
+    body.night-mode td {
+        border-color: #444;
+    }
+
+/* Коментарі */
+.comment {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+    .comment span {
+        color: #3498db;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+body.night-mode .comment {
+    border-color: #333;
+}
+
+/* Модальне вікно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 25px;
+    border-radius: 10px;
+    width: 320px;
+    position: relative;
+}
+
+body.night-mode .modal-content {
+    background-color: #252525;
+    color: #fff;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+form button {
+    width: 100%;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#footer-info {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 11px;
+}
